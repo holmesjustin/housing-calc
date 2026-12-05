@@ -171,16 +171,16 @@ export default function App() {
   const vy = Math.min(viewYear, horizon); // clamp the slider/view year to the horizon
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0f0f1a", color: "#e0e0e0",
+    <div className="app-root" style={{ minHeight: "100vh", background: "#0f0f1a", color: "#e0e0e0",
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", padding: "20px 24px" }}>
       <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+      <div className="app-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
         <div>
           <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: "#fff" }}>Should We Buy?</h1>
           <p style={{ fontSize: 11, color: "#555", margin: "4px 0 0" }}>Click blue values to edit · All values in future dollars</p>
         </div>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div className="header-actions" style={{ display: "flex", gap: 6 }}>
           <button onClick={handleImport}
             style={{ background: "#1e1e36", color: "#82b1ff", border: "1px solid #333",
               borderRadius: 6, padding: "6px 14px", fontSize: 12, cursor: "pointer" }}>
@@ -216,7 +216,7 @@ export default function App() {
       )}
 
       {showAssumptions && (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: "0 20px",
+        <div className="assumptions-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: "0 20px",
           background: "#16162a", borderRadius: 8, padding: "12px 16px", marginBottom: 14 }}>
           <div>
             <div style={{ fontSize: 9, fontWeight: 700, color: "#555", marginBottom: 4, textTransform: "uppercase" }}>Loan</div>
@@ -357,7 +357,7 @@ export default function App() {
 
       {viewMode === "compare" && (<>
       {/* SCENARIO CARDS */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+      <div className="scenario-row" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
         {rangedResults.map((rres, i) => (
           <ComparisonCard key={i} result={rres.base} lowResult={rres.low} highResult={rres.high}
             isSelected={i === selected}
@@ -371,9 +371,9 @@ export default function App() {
       </div>
 
       {/* MAIN DETAIL */}
-      <div style={{ display: "grid", gridTemplateColumns: "340px 1fr", gap: 14 }}>
+      <div className="main-grid" style={{ display: "grid", gridTemplateColumns: "340px 1fr", gap: 14 }}>
         {/* LEFT: Property & Costs */}
-        <div style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
+        <div className="panel" style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
           <EditableName value={s.name} onChange={(v) => {
             setScenarios((prev) => prev.map((p, i) => i === selected ? { ...p, name: v } : p));
           }} />
@@ -479,11 +479,11 @@ export default function App() {
               {snap.persons.length > 1 && (
                 <div style={{ borderTop: "1px solid #2a2a3e", paddingTop: 8, marginTop: 8 }}>
                   <div style={{ fontSize: 9, fontWeight: 700, color: "#555", textTransform: "uppercase", marginBottom: 6 }}>Per Owner</div>
-                  <div style={{ display: "grid", gridTemplateColumns: `70px repeat(4, 1fr)`, gap: 4, fontSize: 10, color: "#555", fontWeight: 600, marginBottom: 4 }}>
+                  <div className="tbl-mid" style={{ display: "grid", gridTemplateColumns: `70px repeat(4, 1fr)`, gap: 4, fontSize: 10, color: "#555", fontWeight: 600, marginBottom: 4 }}>
                     <span></span><span>Monthly</span><span>Tax Sav/yr</span><span>Net Worth</span><span>Advantage</span>
                   </div>
                   {snap.persons.map((ps, pi) => (
-                    <div key={pi} style={{ display: "grid", gridTemplateColumns: `70px repeat(4, 1fr)`, gap: 4,
+                    <div key={pi} className="tbl-mid" style={{ display: "grid", gridTemplateColumns: `70px repeat(4, 1fr)`, gap: 4,
                       fontSize: 11, padding: "3px 0", borderBottom: "1px solid #1a1a2e" }}>
                       <span style={{ color: "#888", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ps.name}</span>
                       <span style={{ fontFamily: "'IBM Plex Mono', monospace", color: "#ccc" }}>{$(ps.monthlyContribution)}</span>
@@ -500,12 +500,12 @@ export default function App() {
         </div>
 
         {/* RIGHT: Timeline */}
-        <div style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
+        <div className="panel" style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: "#555", textTransform: "uppercase", marginBottom: 10 }}>
             Buy vs Rent Over Time
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "50px 1fr 1fr 1fr 1fr 1fr", gap: 6,
+          <div className="tbl-wide" style={{ display: "grid", gridTemplateColumns: "50px 1fr 1fr 1fr 1fr 1fr", gap: 6,
             padding: "6px 0", borderBottom: "2px solid #2a2a3e", fontSize: 10, color: "#666", fontWeight: 600 }}>
             <span></span>
             <LabelWithTip label="Buy Cost/mo" tip="Monthly cost of owning: mortgage (fixed) + PMI (if applicable) + tax/insurance/repairs (inflating) minus rental income." />
@@ -524,7 +524,7 @@ export default function App() {
               ? (lowAdv > 0 && highAdv > 0 ? "#27ae60" : lowAdv < 0 && highAdv < 0 ? "#c0392b" : "#d4a017")
               : undefined;
             return (
-              <div key={yr} style={{ display: "grid", gridTemplateColumns: "50px 1fr 1fr 1fr 1fr 1fr", gap: 6,
+              <div key={yr} className="tbl-wide" style={{ display: "grid", gridTemplateColumns: "50px 1fr 1fr 1fr 1fr 1fr", gap: 6,
                 padding: "8px 0", borderBottom: "1px solid #1a1a2e", alignItems: "center", fontSize: 12 }}>
                 <span style={{ fontWeight: 700, color: "#777", fontSize: 11 }}>Yr {yr}</span>
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", color: "#ccc" }}>{$(snap.buyerMonthly)}</span>
@@ -578,9 +578,9 @@ export default function App() {
         exitYears.sort((a, b) => a - b);
         const baseResult = results[ec.scenarioIndex];
         return (
-        <div style={{ display: "grid", gridTemplateColumns: "340px 1fr", gap: 14 }}>
+        <div className="main-grid" style={{ display: "grid", gridTemplateColumns: "340px 1fr", gap: 14 }}>
           {/* LEFT: Exit Config */}
-          <div style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
+          <div className="panel" style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
             <div style={{ fontSize: 9, fontWeight: 700, color: "#555", textTransform: "uppercase", marginBottom: 8 }}>Exit Configuration</div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "5px 10px", fontSize: 12, marginBottom: 14 }}>
@@ -695,7 +695,7 @@ export default function App() {
           </div>
 
           {/* RIGHT: Exit Timeline */}
-          <div style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
+          <div className="panel" style={{ background: "#16162a", borderRadius: 8, padding: "16px 18px" }}>
             <div style={{ fontSize: 10, fontWeight: 700, color: "#555", textTransform: "uppercase", marginBottom: 10 }}>
               Exit Timeline: {a.persons[ec.departingPersonIndex]?.name} leaves at Year {ec.exitYear}
             </div>
@@ -712,7 +712,7 @@ export default function App() {
               <div style={{ fontSize: 10, color: "#666", marginBottom: 6 }}>
                 Each column shows buying advantage vs. renting for that person. Before exit: everyone is in the deal. After exit: {a.persons[dIdx]?.name} leaves with buyout cash.
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: gridCols, gap: 6,
+              <div className="tbl-wide" style={{ display: "grid", gridTemplateColumns: gridCols, gap: 6,
                 padding: "6px 0", borderBottom: "2px solid #2a2a3e", fontSize: 10, color: "#666", fontWeight: 600 }}>
                 <span></span>
                 {a.persons.map((p, i) => (
@@ -747,7 +747,7 @@ export default function App() {
                 });
 
                 return (
-                  <div key={yr} style={{ display: "grid", gridTemplateColumns: gridCols, gap: 6,
+                  <div key={yr} className="tbl-wide" style={{ display: "grid", gridTemplateColumns: gridCols, gap: 6,
                     padding: "8px 0", borderBottom: "1px solid #1a1a2e", alignItems: "center", fontSize: 12,
                     ...(isExit ? { borderTop: "2px solid #82b1ff", borderBottom: "2px solid #82b1ff", background: "#1a1a30" } : {}) }}>
                     <span style={{ fontWeight: 700, color: isExit ? "#82b1ff" : "#777", fontSize: 11 }}>
